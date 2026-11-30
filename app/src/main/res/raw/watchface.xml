@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+    <Metadata key="PREVIEW_TIME" value="10:08:32" />
+    <Scene backgroundColor="#ff000000">
+
+        <!-- Progress Pride flag. Hidden in always-on (ambient) mode to save battery. -->
+        <PartImage x="0" y="0" width="450" height="450" name="flag">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <Image resource="flag" />
+        </PartImage>
+
+        <!-- Time -->
+        <DigitalClock x="100" y="150" width="320" height="110">
+            <TimeText x="0" y="0" width="320" height="110" align="CENTER"
+                format="hh:mm" hourFormat="SYNC_TO_DEVICE">
+                <Font family="SYNC_TO_DEVICE" size="96" weight="BOLD" color="#ffffffff" />
+            </TimeText>
+        </DigitalClock>
+
+        <!-- Date, e.g. "MON 30" -->
+        <PartText x="100" y="262" width="320" height="50" name="date">
+            <Variant mode="AMBIENT" target="alpha" value="200" />
+            <Text align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="30" weight="MEDIUM" color="#ffffffff">
+                    <Outline color="#8c000000" width="4" />
+                    <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY]" /></Template>
+                </Font>
+            </Text>
+        </PartText>
+
+    </Scene>
+</WatchFace>
