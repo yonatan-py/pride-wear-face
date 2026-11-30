@@ -14,8 +14,9 @@ const OUT = path.join(__dirname, '..', 'app', 'src', 'main', 'res', 'drawable-no
 const RAINBOW = ['#E40303', '#FF8C00', '#FFED00', '#008026', '#24408E', '#732982'];
 const CHEVRON = ['#000000', '#613915', '#5BCEFA', '#F5A9B8', '#FFFFFF']; // outside -> in
 
-// Stripes are bands of (x + y); the yellow/green edge passes through the centre (450).
-const BOUNDS = [-2000, 270, 360, 450, 540, 630, 3000];
+// Stripes are bands of (x + y). The round face spans x+y = 132..768; six equal
+// stripes of 106 fill it, with the yellow/green edge through the centre (450).
+const BOUNDS = [-2000, 238, 344, 450, 556, 662, 3000];
 const stripes = RAINBOW.map((c, i) => {
   const a = BOUNDS[i], b = BOUNDS[i + 1];
   return `<polygon points="${a + 600},-600 ${b + 600},-600 ${b - 1200},1200 ${a - 1200},1200" fill="${c}"/>`;
@@ -23,19 +24,20 @@ const stripes = RAINBOW.map((c, i) => {
 
 // Chevron corner: band width T, black band centred on the middle of the face,
 // corner mirrored across the diagonal (CX = 450 - CY).
-const T = 28, CY = 225 - T / 2, CX = 450 - CY;
+const T = 36, CY = 225 - T / 2, CX = 450 - CY;
 const chevron = CHEVRON.map((c, i) =>
   `<rect x="-10" y="${CY + i * T}" width="${CX - i * T + 10}" height="600" fill="${c}"/>`).join('');
 
-// Soft dark glow behind the time and the date so white text stays readable.
+// Soft shadows behind the time and the date so white text stays readable:
+// blurred rounded shapes roughly the size of the text, not round blobs.
 const glow = `
- <radialGradient id="g" cx="0.5" cy="0.5" r="0.5">
-  <stop offset="0" stop-color="#000" stop-opacity="0.42"/>
-  <stop offset="0.6" stop-color="#000" stop-opacity="0.25"/>
-  <stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`;
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+  <feGaussianBlur stdDeviation="16"/></filter>
+ <filter id="softSmall" x="-50%" y="-50%" width="200%" height="200%">
+  <feGaussianBlur stdDeviation="10"/></filter>`;
 const glows = `
- <ellipse cx="225" cy="150" rx="200" ry="80" fill="url(#g)"/>
- <ellipse cx="324" cy="265" rx="95" ry="34" fill="url(#g)"/>`;
+ <rect x="70" y="112" width="310" height="76" rx="38" fill="#000" fill-opacity="0.38" filter="url(#soft)"/>
+ <rect x="252" y="250" width="124" height="30" rx="15" fill="#000" fill-opacity="0.38" filter="url(#softSmall)"/>`;
 
 const background = `
 <svg xmlns="http://www.w3.org/2000/svg" width="450" height="450" viewBox="0 0 450 450">
