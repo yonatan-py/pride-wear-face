@@ -14,7 +14,7 @@ sed 's|<manifest |<manifest package="com.yoni.pridewearface" |' app/src/main/And
 
 "$BT/aapt2" compile --dir app/src/main/res -o "$OUT/res.zip"
 "$BT/aapt2" link -o "$OUT/unsigned.apk" -I "$JAR" --manifest "$OUT/AndroidManifest.xml" \
-  --min-sdk-version 33 --target-sdk-version 35 --version-code 1 --version-name 1.0.0 "$OUT/res.zip"
+  --min-sdk-version 33 --target-sdk-version 35 --version-code 2 --version-name 1.0.1 "$OUT/res.zip"
 "$BT/zipalign" -f -p 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
 
 KS="${DEBUG_KEYSTORE:-$HOME/.android/debug.keystore}"
