@@ -17,8 +17,11 @@ android {
 
     buildTypes {
         release {
-            // Watch Face Format apps contain no code.
-            isMinifyEnabled = false
+            // Watch Face Format apps contain no code. Minify strips the generated R class,
+            // so the bundle has no classes.dex (same as Google's WFF samples).
+            isMinifyEnabled = true
+            // Keep all resources: the watch face XML references them by name.
+            isShrinkResources = false
         }
     }
 }
