@@ -5,16 +5,16 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SDK="${ANDROID_HOME:?set ANDROID_HOME}"
-BT="$SDK/build-tools/34.0.0"
-JAR="$SDK/platforms/android-34/android.jar"
+BT="$SDK/build-tools/35.0.0"
+JAR="$SDK/platforms/android-35/android.jar"
 OUT=build; rm -rf "$OUT"; mkdir -p "$OUT"
 
 # The Gradle build takes the package name from app/build.gradle.kts; add it here instead.
-sed 's|<manifest |<manifest package="com.yonatan.pridewearface" |' app/src/main/AndroidManifest.xml > "$OUT/AndroidManifest.xml"
+sed 's|<manifest |<manifest package="com.yoni.pridewearface" |' app/src/main/AndroidManifest.xml > "$OUT/AndroidManifest.xml"
 
 "$BT/aapt2" compile --dir app/src/main/res -o "$OUT/res.zip"
 "$BT/aapt2" link -o "$OUT/unsigned.apk" -I "$JAR" --manifest "$OUT/AndroidManifest.xml" \
-  --min-sdk-version 33 --target-sdk-version 34 --version-code 1 --version-name 1.0.0 "$OUT/res.zip"
+  --min-sdk-version 33 --target-sdk-version 35 --version-code 1 --version-name 1.0.0 "$OUT/res.zip"
 "$BT/zipalign" -f -p 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
 
 KS="${DEBUG_KEYSTORE:-$HOME/.android/debug.keystore}"

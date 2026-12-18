@@ -3,14 +3,14 @@ plugins {
 }
 
 android {
-    namespace = "com.yonatan.pridewearface"
-    compileSdk = 34
+    namespace = "com.yoni.pridewearface"
+    compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.yonatan.pridewearface"
+        applicationId = "com.yoni.pridewearface"
         // Watch Face Format v1 needs Wear OS 4 (API 33) or newer.
         minSdk = 33
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
     }
