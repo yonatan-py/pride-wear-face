@@ -3,22 +3,25 @@ plugins {
 }
 
 android {
-    namespace = "com.yonatan.pridewearface"
-    compileSdk = 34
+    namespace = "com.yoni.pridewearface"
+    compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.yonatan.pridewearface"
+        applicationId = "com.yoni.pridewearface"
         // Watch Face Format v1 needs Wear OS 4 (API 33) or newer.
         minSdk = 33
-        targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        targetSdk = 35
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     buildTypes {
         release {
-            // Watch Face Format apps contain no code.
-            isMinifyEnabled = false
+            // Watch Face Format apps contain no code. Minify strips the generated R class,
+            // so the bundle has no classes.dex (same as Google's WFF samples).
+            isMinifyEnabled = true
+            // Keep all resources: the watch face XML references them by name.
+            isShrinkResources = false
         }
     }
 }
